@@ -43,7 +43,7 @@
 
 ## 二、快速开始
 
-### 1. 一键环境准备（含自动安装 MySQL）
+### 1. 一键环境准备
 
 本机若没有 MySQL，脚本会**以普通用户身份**下载并安装 MySQL 8.0 到 `~/.local/mysql`，无需 `sudo`：
 
@@ -116,7 +116,7 @@ bash run.sh test          # 或: ./build/scheduler_tests
 
 ---
 
-## 四、运行效果（真实输出）
+## 四、运行效果
 
 ### 循环依赖检测
 
@@ -147,7 +147,7 @@ $ ./build/scheduler schedule
   排课自检: 教师冲突=0 教室冲突=0 班级冲突=0
 ```
 
-### 学生选课（各校验分支）
+### 学生选课
 
 ```bash
 $ ./build/scheduler enroll 2026001 CS204-01   # 大一学生选"数据库原理"
@@ -163,7 +163,7 @@ $ ./build/scheduler enroll 2024001 CS204-01   # 校验全部通过
 ✔ 张明 成功选修《数据库原理》(CS204-01), 上课时间: 星期二 · 第 2 大节、星期五 · 第 1 大节, 当前学期累计 10.5 学分
 ```
 
-### 效率基准测试（同一数据集，可复现）
+### 效率基准测试
 
 ```bash
 $ ./build/scheduler benchmark 20
@@ -219,7 +219,7 @@ pro1/
 │   ├── exceptions.hpp          # 异常体系(CycleDetectedError 等)
 │   ├── config.hpp              # 配置(.env + 环境变量)
 │   ├── rules.hpp               # 纯函数业务规则(先修/冲突/学分/教室/时段)
-│   ├── graph/dag.hpp           # ★ DAG 与 Kahn 拓扑排序声明
+│   ├── graph/dag.hpp           # DAG 与 Kahn 拓扑排序声明
 │   ├── db/database.hpp         # MySQL C API 的 RAII 封装(预处理语句/事务)
 │   ├── repositories.hpp        # 数据访问层(3 个 Repository)
 │   ├── services/               # 业务服务层(课程/排课/选课/查询/基准)
@@ -276,7 +276,7 @@ pro1/
 
 ## 八、在 VS Code 中开发
 
-工程已内置 `.vscode/` 配置，**打开文件夹即可用**（无需手工改路径）：
+工程已内置 `.vscode/` 配置，**打开文件夹即可用**：
 
 | 文件 | 作用 |
 | --- | --- |
